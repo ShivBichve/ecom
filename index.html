@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="main-heading d-flex justify-content-between">
+            <div id="logo">
+                <a href="">
+                    <img src="assets/images/logo.png" alt="Logo" class="img-fluid">
+                </a>
+            </div>
+            <div class="menu d-lg-flex d-none align-items-center">
+                <nav>
+                    <ul class="list-unstyled d-flex gap-xl-5 gap-4 justify-content-center mb-0 fw-medium">
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Shop</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Bedroom</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Amphora</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Room</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">More</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Blogs</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="icons d-flex gap-2 h4 align-items-center">
+                <i class="ri-menu-2-line d-lg-none d-block"></i>
+                <i class="ri-search-line"></i>
+                <i class="ri-user-line"></i>
+
+                <a href="./viewCart.html" class="position-relative text-decoration-none text-black">
+                    <i class="ri-shopping-bag-line"></i>
+                    <span class="cart-length position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                        0
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div>
+                <div>
+                    <img src="./assets/images/mainbanner-1-1920x900.jpg" alt="banner" class="img-fluid w-100">
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-5">
+            <div class="title text-center">
+                <h3>Most Vintage Category</h3>
+            </div>
+            <div class="container mt-5">
+                <div class="row">
+                    <div class="col-lg-4 col-sm-6 col-12">
+                        <div>
+                            <div class="category-historical p-5">
+                                <img src="./assets/images/1-390x390.jpg" alt="historical" class="img-fluid w-100">
+                            </div>
+                            <div class="caption">
+                                <div class="category-description text-center mt-3">
+                                    <h4>Historical</h4>
+                                    <div class="number-product">10 items</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 col-12 pt-sm-0 pt-4">
+                        <div>
+                            <div class="category-crafts p-5">
+                                <img src="./assets/images/2-390x390.jpg" alt="historical" class="img-fluid w-100">
+                            </div>
+                            <div class="caption">
+                                <div class="category-description text-center mt-3">
+                                    <h4>Crafts</h4>
+                                    <div class="number-product">10 items</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 col-12 pt-lg-0 pt-4">
+                        <div>
+                            <div class="category-kettle p-5">
+                                <img src="./assets/images/3-390x390.jpg" alt="historical" class="img-fluid w-100">
+                            </div>
+                            <div class="caption">
+                                <div class="category-description text-center mt-3">
+                                    <h4>Kettle</h4>
+                                    <div class="number-product">10 items</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trending">
+            <h2>TRENDING PRODUCTS</h2>
+
+            <div class="trending-tabs">
+                <span class="active" data-filter="*">LATEST PRODUCTS</span>
+                <span data-filter=".bestseller">BESTSELLER PRODUCTS</span>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row products">
+                    <!-- <div class="col-3 product-item">
+                        <div class="product-thumb">
+                            <div class="image">
+                                <img src="./assets/images/13-360x360.jpg" alt="gramophone" class="img-fluid w-100">
+                            </div>
+                            <div class="thumb-desc mt-4">
+                                <div class="caption text-center">
+                                    <div class="product-title">
+                                        <h4>Gramophone</h4>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price">$112.00</span>
+                                    </div>
+                                    <button class="add-to-cart mt-3">
+                                        ADD TO CART
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 product-item bestseller">
+                        <div class="product-thumb">
+                            <div class="image">
+                                <img src="./assets/images/8-360x360.jpg" alt="gramophone" class="img-fluid w-100">
+                            </div>
+                            <div class="thumb-desc mt-4">
+                                <div class="caption text-center">
+                                    <div class="product-title">
+                                        <h4>Show Piece</h4>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price">$98.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 product-item">
+                        <div class="product-thumb">
+                            <div class="image">
+                                <img src="./assets/images/3-360x360.jpg" alt="gramophone" class="img-fluid w-100">
+                            </div>
+                            <div class="thumb-desc mt-4">
+                                <div class="caption text-center">
+                                    <div class="product-title">
+                                        <h4>Blackbeard Gun</h4>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price">$112.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 product-item">
+                        <div class="product-thumb">
+                            <div class="image">
+                                <img src="./assets/images/15-360x360.jpg" alt="gramophone" class="img-fluid w-100">
+                            </div>
+                            <div class="thumb-desc mt-4">
+                                <div class="caption text-center">
+                                    <div class="product-title">
+                                        <h4>Chair</h4>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price">$1202.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+
+            <a href="./viewAllProducts.html" class="text-decoration-none">
+                <button class="view-btn">VIEW ALL COLLECTIONS</button>
+            </a>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-12">
+                        <div class="position-relative overflow-hidden">
+                            <div class="inner1">
+                                <img src="./assets/images/banner-3.jpg" alt="banner" class="img-fluid w-100">
+                            </div>
+                            <div class="inner2">
+                                <div class="promo-text-box">
+                                    <div class="promo-sale">Big discount</div>
+                                    <h3 class="promo-title fw-bolder">Antique Telescope</h3>
+                                    <a href="#" class="btn promo-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12 mt-lg-0 mt-4">
+                        <div class="newsletterblock">
+                            <div class="news-title text-center">
+                                <h3>Join Our Newsletter</h3>
+                            </div>
+                            <div class="newsletter-form">
+                                <div class="news-info text-center mb-4">
+                                    <div class="news-desc">
+                                        Stay up to date with new collections and exclusive offers.
+                                    </div>
+                                </div>
+                                <form>
+                                    <div class="subscribe-form">
+                                        <input type="email" name="email" id="email" placeholder="Enter your email address" class="form-control py-2">
+                                        <button type="submit" class="subscribe-btn btn">Subscribe</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container pt-5 pb-5">
+                <div class="row">
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-12 mt-lg-0 mt-4">
+                        <div class="service text-center">
+                            <div class="service-icon">
+                                <i class="ri-plane-line"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="promo-title">
+                                    Free Worldwide Shipping
+                                </div>
+                                <div class="promo-desc">
+                                    On all orders over $150  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-12 mt-lg-0 mt-4">
+                        <div class="service text-center">
+                            <div class="service-icon">
+                                <i class="ri-plane-line"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="promo-title">
+                                    Free Worldwide Shipping
+                                </div>
+                                <div class="promo-desc">
+                                    On all orders over $150  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-12 mt-lg-0 mt-4">
+                        <div class="service text-center">
+                            <div class="service-icon">
+                                <i class="ri-plane-line"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="promo-title">
+                                    Free Worldwide Shipping
+                                </div>
+                                <div class="promo-desc">
+                                    On all orders over $150  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-12 mt-lg-0 mt-4">
+                        <div class="service text-center">
+                            <div class="service-icon">
+                                <i class="ri-plane-line"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="promo-title">
+                                    Free Worldwide Shipping
+                                </div>
+                                <div class="promo-desc">
+                                    On all orders over $150  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="blog-block">
+                            <div class="image position-relative overflow-hidden">
+                                <img src="./assets/images/1-1218x812.jpg" alt="Consectetur adipiscing" title="Consectetur adipiscing" class="img-fluid w-100">
+                            </div>
+                            <div class="blog-description position-relative">
+                                <div class="link_info">
+                                    <h4>Consectetur adipiscing</h4>
+                                    <div class="block-text d-flex align-items-center mt-4">
+                                        <div class="btn-date">
+                                            <div class="block-day">01</div>
+                                            <div class="block-years">
+                                                <span class="block-month">July</span>
+                                                <span>2024</span>
+                                            </div>
+                                        </div>
+                                        <div class="blog-text">
+                                            <span>
+                                                It is a long established fact that a reader will be distracted by the readable content of a page
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="blog-read btn-default">
+                                        Read More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="blog-block">
+                            <div class="image position-relative overflow-hidden">
+                                <img src="./assets/images/1-1218x812.jpg" alt="Consectetur adipiscing" title="Consectetur adipiscing" class="img-fluid w-100">
+                            </div>
+                            <div class="blog-description position-relative">
+                                <div class="link_info">
+                                    <h4>Consectetur adipiscing</h4>
+                                    <div class="block-text d-flex align-items-center mt-4">
+                                        <div class="btn-date">
+                                            <div class="block-day">01</div>
+                                            <div class="block-years">
+                                                <span class="block-month">July</span>
+                                                <span>2024</span>
+                                            </div>
+                                        </div>
+                                        <div class="blog-text">
+                                            <span>
+                                                It is a long established fact that a reader will be distracted by the readable content of a page
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="blog-read btn-default">
+                                        Read More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="blog-block">
+                            <div class="image position-relative overflow-hidden">
+                                <img src="./assets/images/1-1218x812.jpg" alt="Consectetur adipiscing" title="Consectetur adipiscing" class="img-fluid w-100">
+                            </div>
+                            <div class="blog-description position-relative">
+                                <div class="link_info">
+                                    <h4>Consectetur adipiscing</h4>
+                                    <div class="block-text d-flex align-items-center mt-4">
+                                        <div class="btn-date">
+                                            <div class="block-day">01</div>
+                                            <div class="block-years">
+                                                <span class="block-month">July</span>
+                                                <span>2024</span>
+                                            </div>
+                                        </div>
+                                        <div class="blog-text">
+                                            <span>
+                                                It is a long established fact that a reader will be distracted by the readable content of a page
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="blog-read btn-default">
+                                        Read More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="footer-top d-lg-flex">
+                    <div class="col-lg-2 accordion footer-accordion" id="accordionPanelsStayOpenExample">
+                        <div class="footer-content accordion-item">
+                            <h5 class="accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" >INFORMATION</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseOne" data-bs-parent="#accordionPanelsStayOpenExample">
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 accordion footer-accordion" id="accordionPanelsStayOpenExample1">
+                        <div class="footer-content accordion-item">
+                            <h5 class="accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="true" >MY ACCOUNT</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseTwo" data-bs-parent="#accordionPanelsStayOpenExample1">
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 footer-center">
+                        <div class="testimonial-block">
+                            <div class="page-title">
+                                <h3>Our Client Says</h3>
+                            </div>
+                            <div class="block-content">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-image position-relative d-inline-block">
+                                        <img src="./assets/images/1-80x80.jpg" alt="" class="m-auto">
+                                    </div>
+                                    <div class="testimonial-text">
+                                        <p class="m-0">Excellent Company! good work, on time! and I look forward working with them on my next project.</p>
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <div class="testimonial-author">
+                                            Jennifer
+                                        </div>
+                                        <div class="testimonial-customer">
+                                            Customer
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 accordion footer-accordion position-footer-right" id="accordionPanelsStayOpenExample2">
+                        <div class="footer-content accordion-item">
+                            <h5 class="title accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="true" >CONTACT INFO</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseThree" data-bs-parent="#accordionPanelsStayOpenExample2">
+                                <li>
+                                    <div class="site">
+                                        <div class="contact_title">address:</div>
+                                        <div class="contact_Site">2548 Broaddus Maple Court Avenue, Madisonville KY 4783, USA</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="phone">
+                                        <div class="contact_title">phone:</div>
+                                        <div class="contact_Site">0123-456-789, 123-456-7890</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="email">
+                                        <div class="contact_title">email:</div>
+                                        <div class="contact_Site">demo@Yourstore.com</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="position-footer-bottom">
+                    <div class="d-lg-flex justify-content-lg-between align-items-lg-center">
+                        <div class="social-media d-flex justify-content-center gap-4 text-decoration-none">
+                            <a href="#"><i class="ri-facebook-fill"></i></a>
+                            <a href="#"><i class="ri-twitter-x-line"></i></a>
+                            <a href="#"><i class="ri-linkedin-fill"></i></a>
+                            <a href="#"><i class="ri-pinterest-line"></i></a>
+                        </div>
+                        <p class="powered">
+                            Powered By 
+                            <a href="#" class="text-decoration-none">OpenCart</a>
+                            Your Store © 2025
+                        </p>
+                        <div class="payment-link">
+                            <img src="./assets/images/payment.png" alt="payment" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./assets/js/main.js"></script>
+
+    <script>
+        // filter items on button click
+        $(document).ready(function () {
+
+  $('.trending-tabs span').on('click', function () {
+
+    // active tab UI
+    $('.trending-tabs span').removeClass('active');
+    $(this).addClass('active');
+
+    const filter = $(this).data('filter');
+
+    if (filter === '*') {
+      $('.product-item').fadeIn(300);
+    } else {
+      $('.product-item').hide();
+      $(filter).fadeIn(300);
+    }
+
+  });
+
+});
+    </script>
+</body>
+</html>

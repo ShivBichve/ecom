@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+    <style>
+        .billing-card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin: 0 15px;
+            margin-top: 40px;
+        }
+
+.billing-header,
+.billing-item {
+  display: grid;
+  grid-template-columns: 2.0fr 1.5fr 1.5fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.billing-footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+#grand-total {
+    display: inline-block;
+    margin-right: 135px;
+}
+
+.billing-header {
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.billing-item {
+  border-bottom: 1px solid #f1f1f1;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-info img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ccc;
+  background: none;
+  cursor: pointer;
+}
+
+.remove-btn {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+.billing-footer {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+    @media (max-width: 575.98px) {
+
+  /* Remove table header */
+  .billing-header {
+    display: none;
+  }
+
+  /* Card */
+  .billing-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    grid-template-areas:
+      "img header"
+      "divider divider"
+      "price price"
+      "total total";
+    gap: 10px 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  /* Product info row (name + qty together) */
+  .product-info {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Image */
+  .product-info img {
+    grid-area: img;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #fafafa;
+    border-radius: 6px;
+  }
+
+  /* Product name */
+  .product-info span {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Quantity controls */
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .qty-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /* Divider */
+  .billing-item::after {
+    content: "";
+    grid-area: divider;
+    height: 1px;
+    background: #eee;
+    margin: 4px 0;
+  }
+
+  /* Unit price */
+  .billing-item > span:nth-of-type(1) {
+    grid-area: price;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .billing-item > span:nth-of-type(1)::before {
+    content: "Price";
+  }
+
+  /* Subtotal */
+  .billing-item > span:nth-of-type(2) {
+    grid-area: total;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .billing-item > span:nth-of-type(2)::before {
+    content: "Subtotal";
+  }
+
+  /* Remove button */
+  .remove-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: red;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    font-size: 12px !important;
+  }
+
+  .remove-btn:hover {
+    background: #e53935;
+    color: #fff;
+  }
+
+  /* Footer total */
+  .billing-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 20px;
+  }
+
+  /* Checkout button */
+  .checkout-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+}
+
+    </style>
+<body>
+    <header>
+        <div class="main-heading d-flex justify-content-between">
+            <div id="logo">
+                <a href="">
+                    <img src="assets/images/logo.png" alt="Logo" class="img-fluid">
+                </a>
+            </div>
+            <div class="menu d-lg-flex d-none align-items-center">
+                <nav>
+                    <ul class="list-unstyled d-flex gap-xl-5 gap-4 justify-content-center mb-0 fw-medium">
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Shop</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Bedroom</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Amphora</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Room</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">More</a></li>
+                        <li class="mb-0"><a href="#" class="text-decoration-none text-dark">Blogs</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="icons d-flex gap-2 h4 align-items-center">
+                <i class="ri-menu-2-line d-lg-none d-block"></i>
+                <i class="ri-search-line"></i>
+                <i class="ri-user-line"></i>
+
+                <a href="./viewCart.html" class="position-relative text-decoration-none text-black">
+                    <i class="ri-shopping-bag-line"></i>
+                    <span class="cart-length position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                        0
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+        <div class="billing-card">
+  <h3 class="mb-4">Order Summary</h3>
+
+  <div class="billing-header">
+    <span>Product</span>
+    <!-- <span>Category</span> -->
+    <span>Qty</span>
+    <span>Price</span>
+    <span>Total</span>
+    <span></span>
+  </div>
+
+  <div id="billing-items"></div>
+
+  <div class="billing-footer">
+    <span>Grand Total</span>
+    <span id="grand-total">$0.00</span>
+  </div>
+
+  <button class="checkout-btn">Proceed to Checkout</button>
+</div>
+
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="footer-top d-lg-flex">
+                    <div class="col-lg-2 accordion footer-accordion" id="accordionPanelsStayOpenExample">
+                        <div class="footer-content accordion-item">
+                            <h5 class="accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" >INFORMATION</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseOne" data-bs-parent="#accordionPanelsStayOpenExample">
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 accordion footer-accordion" id="accordionPanelsStayOpenExample1">
+                        <div class="footer-content accordion-item">
+                            <h5 class="accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="true" >MY ACCOUNT</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseTwo" data-bs-parent="#accordionPanelsStayOpenExample1">
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                                <li>
+                                    <a href="#">My Account</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 footer-center">
+                        <div class="testimonial-block">
+                            <div class="page-title">
+                                <h3>Our Client Says</h3>
+                            </div>
+                            <div class="block-content">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-image position-relative d-inline-block">
+                                        <img src="./assets/images/1-80x80.jpg" alt="" class="m-auto">
+                                    </div>
+                                    <div class="testimonial-text">
+                                        <p class="m-0">Excellent Company! good work, on time! and I look forward working with them on my next project.</p>
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <div class="testimonial-author">
+                                            Jennifer
+                                        </div>
+                                        <div class="testimonial-customer">
+                                            Customer
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 accordion footer-accordion position-footer-right" id="accordionPanelsStayOpenExample2">
+                        <div class="footer-content accordion-item">
+                            <h5 class="title accordion-header">
+                                <button class="accordion-button footer-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="true" >CONTACT INFO</button>
+                            </h5>
+                            <ul class="list-unstyled accordion-collapse collapse show" id="panelsStayOpen-collapseThree" data-bs-parent="#accordionPanelsStayOpenExample2">
+                                <li>
+                                    <div class="site">
+                                        <div class="contact_title">address:</div>
+                                        <div class="contact_Site">2548 Broaddus Maple Court Avenue, Madisonville KY 4783, USA</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="phone">
+                                        <div class="contact_title">phone:</div>
+                                        <div class="contact_Site">0123-456-789, 123-456-7890</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="email">
+                                        <div class="contact_title">email:</div>
+                                        <div class="contact_Site">demo@Yourstore.com</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="position-footer-bottom">
+                    <div class="d-lg-flex justify-content-lg-between align-items-lg-center">
+                        <div class="social-media d-flex justify-content-center gap-4 text-decoration-none">
+                            <a href="#"><i class="ri-facebook-fill"></i></a>
+                            <a href="#"><i class="ri-twitter-x-line"></i></a>
+                            <a href="#"><i class="ri-linkedin-fill"></i></a>
+                            <a href="#"><i class="ri-pinterest-line"></i></a>
+                        </div>
+                        <p class="powered">
+                            Powered By 
+                            <a href="#" class="text-decoration-none">OpenCart</a>
+                            Your Store © 2025
+                        </p>
+                        <div class="payment-link">
+                            <img src="./assets/images/payment.png" alt="payment" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="./assets/js/billing.js"></script>
+</body>
+</html>
